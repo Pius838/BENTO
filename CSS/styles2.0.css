@@ -1,0 +1,278 @@
+
+    /* --- CSS RESET & VARIABLES --- */
+ :root {
+    --purple-100: hsl(254, 88%, 90%);
+    --purple-500: hsl(256, 67%, 59%);
+    --yellow-100: hsl(31, 66%, 93%);
+    --yellow-500: hsl(39, 100%, 71%);
+    --white: hsl(0, 0%, 100%);
+    --black: hsl(0, 0%, 7%);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      background-color: #f0f0f3;
+      color: var(--black);
+      min-height: 100vh;
+      display: grid;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+      grid-template-areas:
+      "box1 box2 box2 box3"
+      "box1 box2 box2 box3"
+      "box1 box2 box2 box3"
+      "box1 box2 box2 box3"
+      "box1 box5 box6 box3"
+      "box4 box5 box6 box3"
+      "box4 box5 box6 box3"
+      "box4 box7 box8 box8"
+      "box4 box7 box8 box8"
+      "box4 box7 box8 box8";
+      gap: 2rem;
+      grid-auto-flow: dense;
+
+      .card-column-1 { 
+        padding: -2.5rem;
+        gap: 2rem;
+      }
+      
+    }
+
+    /* --- THE ONE BIG BOX CONTAINER --- */
+    .dashboard-box {
+      background-color: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    /* --- BENTO GRID LAYOUT --- */
+    .bento-container {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+    }
+
+    /* --- CARD BASE STYLES --- */
+    .card {
+      background-color: #f7f7f9; /* Subtle off-white to contrast against the white master box */
+      border-radius: 0.75rem;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .card h2, .card h3 {
+      font-weight: 500;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      letter-spacing: -0.04em;
+    }
+
+    .card p {
+      font-weight: 400;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      color: rgba(7, 7, 7, 0.8);
+    }
+
+    /* Utility text wrappers */
+    .purple-text { color: var(--purple-500); }
+    .yellow-text { color: var(--yellow-500); }
+    .italic-text { font-style: italic; }
+
+    /* Responsive Asset Containers */
+    .card-image {
+      width: 100%;
+      display: block;
+      height: auto;
+      object-fit: contain;
+      margin-top: 1.5rem;
+    }
+
+    /* --- INDIVIDUAL CARD CONFIGURATIONS --- */
+    
+
+    .card-column-1 {
+      background-color: var(--white-100);
+      grid-column: 1 / 2;
+      grid-row: 1 / 5;
+      
+      
+    }
+    
+    /* 1. Create & Schedule */
+    .card-create {
+      background-color: var(--yellow-100);
+      grid-column: 1 / 1;
+      grid-row: 1 / 2;
+      height: 50%;
+    }
+    .card-create h2 { font-size: 2.1rem; }
+    .card-create .card-image {
+      margin-top: 2rem;
+      max-width: 100%;
+    }
+
+    /* 2. Headline: Social Media 10x Faster */
+    .card-headline {
+      background-color: var(--purple-500);
+      color: var(--white);
+      grid-column: 2 / 4;
+      grid-row: 1 / 2;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .card-headline h2 { font-size: 3.3rem; margin-bottom: 1rem; }
+    .stars-img {
+      width: 140px;
+      margin-bottom: 0.75rem;
+    }
+    .card-headline p { color: rgba(255, 255, 255, 0.85); }
+
+    /* 3. Schedule to Social Media (Right Column Tall) */
+    .card-schedule {
+      background-color: var(--purple-100);
+      grid-column: 4 / 5;
+      grid-row: 1 / 3;
+      justify-content: flex-start;
+    }
+    .card-schedule h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+    .card-schedule p { margin-top: 1.5rem; }
+    .card-schedule .card-image {
+      margin-top: auto;
+      width: calc(100% + 2rem);
+      max-width: none;
+      transform: translateX(1rem);
+    }
+
+
+    
+
+    /* 4. Manage Multiple Accounts */
+    .card-manage {
+      background-color: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+      justify-content: flex-start;
+    }
+    .card-manage .card-image {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      width: calc(100% + 1rem);
+      max-width: none;
+    }
+    .card-manage h3 { font-size: 1.6rem; }
+
+    /* 5. Maintain Consistent Posting */
+    .card-maintain {
+      background-color: var(--yellow-500);
+      grid-column: 3 / 4;
+      grid-row: 2 / 3;
+      justify-content: flex-start;
+    }
+    .card-maintain h3 { font-size: 1.6rem; margin-bottom: 1rem; }
+    .card-maintain .card-image {
+      margin-top: auto;
+      margin-bottom: -2rem;
+    }
+
+    /* 6. Write content using AI */
+    .card-ai-write {
+      background-color: var(--yellow-500);
+      grid-column: 1 / 1;
+      grid-row: 2;
+      flex-direction: column;
+      overflow: hidden;
+      height: 50%;
+    }
+    .card-ai-write h2 { font-size: 2.1rem; }
+
+    /* 7. >56% Audience Growth */
+    .card-growth {
+      background-color: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      grid-column: 2 / 3;
+      grid-row: 3 / 4;
+      justify-content: flex-start;
+    }
+    .stat-number { font-size: 4rem; font-weight: 500; line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.04em; }
+    .card-growth p { margin-bottom: 2rem; }
+
+    /* 8. Grow Followers with Non-stop Content */
+    .card-followers {
+      background-color: var(--purple-500);
+      color: var(--white);
+      grid-column: 3 / 5;
+      grid-row: 3 / 4;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .card-followers h2 { font-size: 2.2rem; margin-bottom: 0; flex: 1; }
+    .card-followers .card-image {
+      margin-top: 0;
+      width: 45%;
+    }
+
+    /* --- RESPONSIVE DESIGN (TABLET & MOBILE) --- */
+    @media (max-width: 950px) {
+      .dashboard-box {
+        padding: 1.5rem;
+      }
+      .bento-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card-create { grid-column: 1 / 2; grid-row: auto; }
+      .card-headline { grid-column: 1 / 3; grid-row: auto; }
+      .card-schedule { grid-column: 2 / 3; grid-row: span 2; }
+      .card-ai-write { grid-column: 1 / 2; grid-row: auto; }
+      .card-manage { grid-column: 1 / 2; grid-row: auto; }
+      .card-maintain { grid-column: 2 / 3; grid-row: auto; }
+      .card-growth { grid-column: 1 / 2; grid-row: auto; }
+      .card-followers { grid-column: 1 / 3; grid-row: auto; }
+    }
+
+    @media (max-width: 550px) {
+      body { padding: 1rem; }
+      .dashboard-box {
+        padding: 1rem;
+        border-radius: 1rem;
+      }
+      .bento-container {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      .card {
+        grid-column: 1 / -1 !important;
+        grid-row: auto !important;
+        padding: 1.75rem;
+      }
+      .card-followers {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+      .card-followers .card-image {
+        width: 100%;
+        max-width: 280px;
+      }
+      .card-maintain .card-image {
+        margin-bottom: 0;
+      }
+    }
