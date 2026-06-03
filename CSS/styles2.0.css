@@ -237,16 +237,12 @@
         padding: 1.5rem;
       }
       .bento-container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat (3, 1fr);
+        grid-auto-rows: 180px;
+        gap: 24px;
+        padding: 16px;
       }
-      .card-create { grid-column: 1 / 2; grid-row: auto; }
-      .card-headline { grid-column: 1 / 3; grid-row: auto; }
-      .card-schedule { grid-column: 2 / 3; grid-row: span 2; }
-      .card-ai-write { grid-column: 1 / 2; grid-row: auto; }
-      .card-manage { grid-column: 1 / 2; grid-row: auto; }
-      .card-maintain { grid-column: 2 / 3; grid-row: auto; }
-      .card-growth { grid-column: 1 / 2; grid-row: auto; }
-      .card-followers { grid-column: 1 / 3; grid-row: auto; }
+      
     }
 
     @media (max-width: 550px) {
@@ -254,10 +250,14 @@
       .dashboard-box {
         padding: 1rem;
         border-radius: 1rem;
+        margin-left: 80px;
+        width: 400px;
+        
       }
       .bento-container {
         grid-template-columns: 1fr;
         gap: 1.25rem;
+        min-height: 100vh;
       }
       .card {
         grid-column: 1 / -1 !important;
